@@ -17,6 +17,33 @@ class Barang extends Model
         'keterangan',
     ];
 
+    protected static function booted(): void
+    {
+        static::creating(function (Barang $barang) {
+            if (empty($barang->kode_barang)) {
+                $barang->kode_barang = self::generateKodeBarang();
+            }
+        });
+    }
+
+    public static function generateKodeBarang(): string
+    {
+        $lastBarang = self::query()
+            ->where('kode_barang', 'like', 'BRG-%')
+            ->orderByDesc('id')
+            ->first();
+
+        if (! $lastBarang) {
+            return 'BRG-0001';
+        }
+
+        $lastNumber = (int) str_replace('BRG-', '', $lastBarang->kode_barang);
+
+        $newNumber = $lastNumber + 1;
+
+        return 'BRG-' . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+    }
+
     public function kategoriBarang(): BelongsTo
     {
         return $this->belongsTo(KategoriBarang::class);

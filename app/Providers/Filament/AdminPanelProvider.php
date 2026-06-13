@@ -30,7 +30,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->passwordReset()
+            ->passwordReset(
+                requestAction: \App\Filament\Auth\RequestPasswordReset::class,
+            )
             ->emailVerification()
             ->font('poppins')
             ->colors([
@@ -45,12 +47,12 @@ class AdminPanelProvider extends PanelProvider
             ')
             )
             ->renderHook(
-                PanelsRenderHook::AUTH_PASSWORD_RESET_REQUEST_FORM_AFTER,
+                PanelsRenderHook::AUTH_PASSWORD_RESET_RESET_FORM_AFTER,
                 fn() => new HtmlString('
-                <div style="text-align:center; margin-top:20px; font-size:12px; color:#6b7280;">
-                    Developed by <strong>Nadya</strong>
-                </div>
-            ')
+        <div style="text-align:center; margin-top:20px; font-size:12px; color:#6b7280;">
+            Developed by <strong>Nadya</strong>
+        </div>
+    ')
             )
             ->brandName(new HtmlString('
                 <span style="font-style: italic; font-weight: 400; color: #f97316;">

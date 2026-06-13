@@ -18,7 +18,7 @@ class BarangKeluarResource extends Resource
 {
     protected static ?string $model = BarangKeluar::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowUpTray;
 
     protected static ?string $recordTitleAttribute = 'barang_id';
 

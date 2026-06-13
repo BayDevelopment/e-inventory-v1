@@ -13,16 +13,42 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 
 class ProduksiResource extends Resource
 {
     protected static ?string $model = Produksi::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
 
     protected static ?string $recordTitleAttribute = 'barang_id';
 
     // NEW ADD
+    public static function canAccess(): bool
+    {
+        return Auth::user()->isAdmin() || Auth::user()->isStaffGudang();
+    }
+
+    public static function canCreate(): bool
+    {
+        return Auth::user()->isAdmin() || Auth::user()->isStaffGudang();
+    }
+
+    public static function canEdit($record): bool
+    {
+        return Auth::user()->isAdmin() || Auth::user()->isStaffGudang();
+    }
+
+    public static function canDelete($record): bool
+    {
+        return Auth::user()->isAdmin();
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return Auth::user()->isAdmin();
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

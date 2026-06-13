@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 
 class KategoriBarangResource extends Resource
 {
@@ -23,6 +24,31 @@ class KategoriBarangResource extends Resource
     protected static ?string $recordTitleAttribute = 'nama_kategori';
 
     // NEW ADD
+    public static function canAccess(): bool
+    {
+        return Auth::user()->isAdmin() || Auth::user()->isStaffGudang();
+    }
+
+    public static function canCreate(): bool
+    {
+        return Auth::user()->isAdmin();
+    }
+
+    public static function canEdit($record): bool
+    {
+        return Auth::user()->isAdmin();
+    }
+
+    public static function canDelete($record): bool
+    {
+        return Auth::user()->isAdmin();
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return Auth::user()->isAdmin();
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
